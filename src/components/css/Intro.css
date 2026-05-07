@@ -1,0 +1,160 @@
+.intro-screen {
+  background: black;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  z-index: 20000;
+
+  overflow: hidden;
+
+  animation: introFade 4s ease forwards;
+}
+
+.intro-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(229,9,20,0.4),
+    transparent 70%
+  );
+
+  filter: blur(40px);
+
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.intro-letter {
+  font-size: 18rem;
+  font-weight: 900;
+
+  color: #e50914;
+
+  line-height: 1;
+
+  transform: scale(0.5);
+
+  opacity: 0;
+
+  text-shadow:
+    0 0 30px rgba(229,9,20,0.8),
+    0 0 60px rgba(229,9,20,0.6),
+    0 0 90px rgba(229,9,20,0.4);
+
+  animation: logoReveal 2.2s ease forwards;
+}
+
+.intro-title {
+  margin-top: 20px;
+
+  letter-spacing: 10px; 
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    opacity: 0;
+    animation: titleFade 2s ease forwards;
+    animation-delay: 2.5s;
+}
+.player-overlay {
+  animation: fadeIn 0.4s ease;
+}
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 🔴 flash tipo Netflix */
+.red-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,0,0,0.95), transparent 70%);
+  opacity: 0;
+  animation: flash 1s ease-out;
+}
+
+@keyframes flash {
+  0% { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+/* 🎬 LOGO CENTRADO */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  transform: scale(0.6);
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+/* aparece todo el logo base */
+.logo.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 🔴 L INICIAL (centro absoluto al inicio) */
+.letter-l {
+  color: red;
+  text-shadow: 0 0 25px red, 0 0 70px red;
+  transform: scale(0.2);
+  opacity: 0;
+  transition: all 1s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* 🧠 efecto “Netflix zoom build” */
+.letter-l.grow {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* resto del texto aparece después */
+.rest {
+  color: red;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.9s ease;
+}
+
+.rest.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 🎥 sensación de zoom cinematográfico */
+.stage-2 .logo {
+  animation: zoomIn 1.2s ease forwards;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(0.5);
+    filter: blur(10px);
+  }
+  100% {
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* fondo por fases */
+.stage-0 { background: black; }
+.stage-1 { background: radial-gradient(circle, #2a0000, black); }
+.stage-2 { background: black; }
+.stage-3 { background: black; }

@@ -1,0 +1,30 @@
+.row {
+  margin-left: 70px;
+  margin-bottom: 60px;
+
+  position: relative;
+  z-index: 5;
+}
+
+.row h2 {
+  font-size: 2rem;
+  font-weight: 700;
+
+  margin-bottom: 22px;
+}
+
+.row-posters {
+  display: flex;
+  gap: 20px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.row-posters::-webkit-scrollbar {
+  display: none;
+}

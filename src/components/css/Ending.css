@@ -1,0 +1,46 @@
+.ending {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 10000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  color: white;
+}
+
+/* 🎬 texto tipo cine */
+.ending-text {
+  font-size: 2.5rem;
+  max-width: 800px;
+
+  opacity: 0;
+  transform: translateY(30px);
+
+  animation: fadeUp 1.5s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔘 botón */
+.ending-btn {
+  margin-top: 40px;
+  padding: 12px 20px;
+
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+
+  font-size: 16px;
+  border-radius: 5px;
+}
