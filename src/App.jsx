@@ -1,35 +1,11 @@
-import { useState } from "react";
-import ProfileSelect from "./pages/ProfileSelect";
-import Home from "./pages/Home";
+import { lazy, Suspense, useState } from 'react';
+import ProfileSelect from './pages/ProfileSelect';
+import './App.css';
+const Home = lazy(() => import('./pages/Home'));
 
-function App() {
+export default function App() {
   const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  const handleSelect = (p) => {
-    setLoading(true);
-
-    // 🔥 efecto TV real (cambio de usuario)
-    setTimeout(() => {
-      setProfile(p);
-      setLoading(false);
-    }, 100);
-  };
-
-  if (loading) {
-    return (
-      <div className="tv-transition">
-        <div className="tv-logo">LOVEFLIX</div>
-        <div className="tv-spinner"></div>
-      </div>
-    );
-  }
-
-  if (!profile) {
-    return <ProfileSelect onSelect={handleSelect} />;
-  }
-
-  return <Home profile={profile} />;
+  return profile
+    ? <Suspense fallback={<main className="profile-screen"><span role="status">Preparando nuestra historia…</span></main>}><Home key={profile.id} profile={profile} onSwitch={() => setProfile(null)} /></Suspense>
+    : <ProfileSelect onSelect={setProfile} />;
 }
-
-export default App;

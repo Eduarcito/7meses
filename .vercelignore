@@ -1,0 +1,7 @@
+src/assets/
+public/memories/
+public/episodes/
+public/sounds/
+.recap-cache/
+scripts/
+__pycache__/

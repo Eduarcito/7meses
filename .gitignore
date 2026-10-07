@@ -24,3 +24,10 @@ dist-ssr
 *.sw?
 
 .vercel
+.recap-cache/
+__pycache__/
+
+# Local originals and HD rendering masters; public/web is the deployment copy.
+/public/memories/
+/public/episodes/
+.env*.local
